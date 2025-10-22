@@ -68,12 +68,18 @@ function wpfkrGetWcCategories(){
 	return $wpfkrProductCategories;
 }
 function wpfkrAjaxGenProducts () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     $wpfkrIsThumbnail = 'off';
     $post_type = 'product';
-    $remaining_products = $_POST['remaining_products'];
-    $product_count = $_POST['wpfkr-product_count'];
-    $productHaveSalePrice = $_POST['wpfkr-haveSalesPrice']?$_POST['wpfkr-haveSalesPrice']:'off';
-    $productHaveSamePrice = $_POST['wpfkr-haveSamePrice']?$_POST['wpfkr-haveSamePrice']:'off';
+    $remaining_products = intval( $_POST['remaining_products'] );
+    $product_count = intval( $_POST['wpfkr-product_count'] );
+    $productHaveSalePrice = isset( $_POST['wpfkr-haveSalesPrice'] ) ? sanitize_text_field( $_POST['wpfkr-haveSalesPrice'] ) : 'off';
+    $productHaveSamePrice = isset( $_POST['wpfkr-haveSamePrice'] ) ? sanitize_text_field( $_POST['wpfkr-haveSamePrice'] ) : 'off';
   
 
     if($remaining_products>=5){
@@ -83,7 +89,7 @@ function wpfkrAjaxGenProducts () {
     }
 
 
-    $wpfkrIsThumbnail = $_POST['wpfkr-thumbnail'];
+    $wpfkrIsThumbnail = sanitize_text_field( $_POST['wpfkr-thumbnail'] );
     $counter = 0;
     for ($i=0; $i < $loopLimit ; $i++) { 
         $generationStatus = wpfkrGenerateProducts($post_type,$wpfkrIsThumbnail,$productHaveSamePrice,$productHaveSalePrice);
@@ -131,6 +137,12 @@ function wpfkrDeleteFakeProducts(){
 }
 
 function wpfkrDeleteProducts () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     wpfkrDeleteFakeProducts();
     echo json_encode(array('status' => 'success', 'message' => 'Data deleted successfully.') );
     die();

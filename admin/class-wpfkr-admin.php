@@ -74,7 +74,7 @@ class Wpfkr_Admin {
 		 */
 
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpfkr-admin-min.css', array(), $this->version, 'all' );
-		wp_enqueue_style( 'dtable_'.$this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/jquery.dataTables.css', $this->version, 'all' );
+		wp_enqueue_style( 'dtable_'.$this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/jquery.dataTables.css', array(), $this->version, 'all' );
 
 	}
 
@@ -101,8 +101,9 @@ class Wpfkr_Admin {
 
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpfkr-admin-min.js', array( 'jquery' ), $this->version, false );
 		wp_localize_script($this->plugin_name, 'wpfkr_backend_ajax_object',
-        array( 
+        array(
             'wpfkr_ajax_url' => admin_url( 'admin-ajax.php' ),
+            'nonce' => wp_create_nonce( 'wpfkr_ajax_nonce' ),
         )
     );
 

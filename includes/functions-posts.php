@@ -95,10 +95,16 @@ function wpfkr_Generate_Featured_Image( $image_url, $post_id ){
 
 
 function wpfkrAjaxGenPosts () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     $wpfkrIsThumbnail = 'off';
-    $post_type = $_POST['wpfkr-posttype'];
-    $remaining_posts = $_POST['remaining_posts'];
-    $post_count = $_POST['wpfkr-post_count'];
+    $post_type = sanitize_text_field( $_POST['wpfkr-posttype'] );
+    $remaining_posts = intval( $_POST['remaining_posts'] );
+    $post_count = intval( $_POST['wpfkr-post_count'] );
 
     if($remaining_posts>=2){
         $loopLimit = 2;
@@ -107,10 +113,10 @@ function wpfkrAjaxGenPosts () {
     }
 
 
-    $wpfkrIsThumbnail = $_POST['wpfkr-thumbnail'];
+    $wpfkrIsThumbnail = sanitize_text_field( $_POST['wpfkr-thumbnail'] );
 
-    $postFromDate = $_POST['wpfkr-post_from'];
-    $postToDate = $_POST['wpfkr-post_to'];
+    $postFromDate = sanitize_text_field( $_POST['wpfkr-post_from'] );
+    $postToDate = sanitize_text_field( $_POST['wpfkr-post_to'] );
     $counter = 0;
     for ($i=0; $i < $loopLimit ; $i++) { 
         $generationStatus = wpfkrGeneratePosts($post_type,$wpfkrIsThumbnail,$postFromDate,$postToDate);
@@ -163,6 +169,12 @@ function wpfkrDeleteFakePosts(){
 }
 
 function wpfkrDeletePosts () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     wpfkrDeleteFakePosts();
     echo json_encode(array('status' => 'success', 'message' => 'Data deleted successfully.') );
     die();

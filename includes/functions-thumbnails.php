@@ -32,6 +32,12 @@ function wpfkrDeleteFakeThumbnails(){
 }
 
 function wpfkrDeleteThumbnails () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     wpfkrDeleteFakeThumbnails();
     echo json_encode(array('status' => 'success', 'message' => 'Data deleted successfully.') );
     die();

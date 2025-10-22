@@ -15,8 +15,10 @@
  * @wordpress-plugin
  * Plugin Name:       WP faker
  * Plugin URI:        http://tutsocean.com/wp-faker
- * Description:       This plugin is purely made by developers and for developers. Use this plugin to generate dummy/fake users, posts, custom posts and woocommerce products for various purposes. 
- * Version:           1.2.0
+ * Description:       This plugin is purely made by developers and for developers. Use this plugin to generate dummy/fake users, posts, custom posts and woocommerce products for various purposes.
+ * Version:           1.2.1
+ * Requires at least: 5.0
+ * Requires PHP:      7.2
  * Author:            Deepak anand
  * Author URI:        http://tutsocean.com/about-me
  * License:           GPL-2.0+
@@ -35,7 +37,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WPFKR_PLUGIN_NAME_VERSION', '1.2.0' );
+define( 'WPFKR_PLUGIN_NAME_VERSION', '1.2.1' );
 define( 'WPFKR_PLUGIN_BASE_URL',plugin_basename( __FILE__ )); 
 define( 'WPFKR_PLUGIN_BASE_URI',plugin_dir_path( __FILE__ )); 
 define("WPFKR_PLUGIN_DIR",plugin_basename( __DIR__ ));

@@ -33,11 +33,17 @@ function wpfkrGenerateUsers($userRole='subscriber',$wpfkrIsBio='off'){
 }
 
 function wpfkrAjaxGenUsers () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     $wpfkrIsBio = 'off';
-    $userRole = $_POST['wpfkr-userRole'];
-    $remaining_users = $_POST['remaining_users'];
-    $user_count = $_POST['wpfkr-user_count'];
-    $wpfkrIsBio = $_POST['wpfkr-bio'];
+    $userRole = sanitize_text_field( $_POST['wpfkr-userRole'] );
+    $remaining_users = intval( $_POST['remaining_users'] );
+    $user_count = intval( $_POST['wpfkr-user_count'] );
+    $wpfkrIsBio = sanitize_text_field( $_POST['wpfkr-bio'] );
     if($remaining_users>=2){
         $loopLimit = 2;
     }else{
@@ -78,6 +84,12 @@ function wpfkrDeleteFakeUsers(){
 }
 
 function wpfkrDeleteUsers () {
+    // Verify nonce for security
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wpfkr_ajax_nonce' ) ) {
+        wp_send_json_error( array( 'message' => 'Security check failed' ) );
+        die();
+    }
+
     wpfkrDeleteFakeUsers();
     echo json_encode(array('status' => 'success', 'message' => 'Data deleted successfully.') );
     die();
